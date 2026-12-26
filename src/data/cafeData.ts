@@ -26,7 +26,6 @@ export interface VibeZone {
 
 export const CAFE_INFO = {
   name: 'Noob Cafe',
-  hindiName: 'न्यूब कैफे',
   cityTitle: 'Noob Cafe Dongargaon',
   handle: '@noob.cafe',
   instagramUrl: 'https://www.instagram.com/noob.cafe/',
@@ -43,7 +42,7 @@ export const CAFE_INFO = {
   googleMapsUrl: 'https://maps.app.goo.gl/Pqm33Wso6QM5oKCU6?g_st=aw',
   googleReviewUrl: 'https://share.google/9uqPKJCtk99ee1p0h',
   googleMapsEmbedUrl:
-    'https://maps.google.com/maps?q=20.9689316,80.8475014&z=16&output=embed',
+    'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3725.5910571364066!2d80.8475014!3d20.9689316!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2957e30516ad2b%3A0x4617acaa0f9923d7!2sNoob%20Cafe!5e0!3m2!1sen!2sin!4v1798285483175!5m2!1sen!2sin',
   hoursDisplay: '11:00 AM – 10:00 PM',
   openHour24: 11,
   closeHour24: 22,

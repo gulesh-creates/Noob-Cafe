@@ -11,16 +11,7 @@
     />
     <link rel="canonical" href="https://noob-cafe-dongargaon.vercel.app/" />
 
-    <!-- Icons (SVG + PNG fallback for mobile home screens & browsers) -->
-    <link rel="icon" type="image/png" sizes="512x512" href="/logo-icon.png" />
-    <link rel="apple-touch-icon" sizes="512x512" href="/logo-icon.png" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C81D2E'/%3E%3Cpath d='M16 26l6-11 10 8 10-8 6 11-4 4H20l-4-4z' fill='%23F6C51E'/%3E%3Ctext x='32' y='50' text-anchor='middle' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22' fill='%23FAF6EE'%3ENC%3C/text%3E%3C/svg%3E"
-    />
-
-    <!-- Open Graph / WhatsApp / Instagram Link Preview -->
+    <!-- Open Graph / WhatsApp / Social Preview (placed high in head for WhatsApp scraper) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Noob Cafe Dongargaon" />
     <meta property="og:url" content="https://noob-cafe-dongargaon.vercel.app/" />
@@ -44,6 +35,14 @@
       property="og:image:alt"
       content="Noob Cafe Dongargaon Logo — Chay. Chat. Chill."
     />
+    <meta
+      itemprop="image"
+      content="https://noob-cafe-dongargaon.vercel.app/og-noob-cafe.jpg"
+    />
+    <link
+      rel="image_src"
+      href="https://noob-cafe-dongargaon.vercel.app/og-noob-cafe.jpg"
+    />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -56,6 +55,10 @@
       name="twitter:image"
       content="https://noob-cafe-dongargaon.vercel.app/og-noob-cafe.jpg"
     />
+
+    <!-- Favicons & Mobile Touch Icon -->
+    <link rel="icon" type="image/png" sizes="512x512" href="/logo-icon.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/logo-icon.png" />
 
     <!-- Preload critical hero visual & fonts -->
     <link

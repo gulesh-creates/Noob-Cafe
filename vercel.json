@@ -19,16 +19,28 @@
       ]
     },
     {
-      "source": "/(og-noob-cafe\\.jpg|logo-icon\\.png)",
+      "source": "/og-noob-cafe.jpg",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/logo-icon.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
         }
       ]
     }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/menu", "destination": "/index.html" },
+    { "source": "/vibe", "destination": "/index.html" },
+    { "source": "/story", "destination": "/index.html" },
+    { "source": "/visit", "destination": "/index.html" }
   ]
 }

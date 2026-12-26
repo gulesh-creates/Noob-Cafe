@@ -119,7 +119,7 @@ export const Footer: React.FC = () => {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-dark)] pt-6 text-xs text-[var(--ink-on-dark-muted)] sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {CAFE_INFO.cityTitle} ({CAFE_INFO.hindiName}). Founded by{' '}
+            © {new Date().getFullYear()} {CAFE_INFO.cityTitle}. Founded by{' '}
             {CAFE_INFO.founderHandle}.
           </p>
           <p>

@@ -80,7 +80,8 @@ export const VisitPage: React.FC = () => {
               title="Noob Cafe Dongargaon on Google Maps"
               src={CAFE_INFO.googleMapsEmbedUrl}
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
               className="h-[360px] w-full border-0 sm:h-[440px]"
             />
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-warm)] px-5 py-3.5 text-xs">
@@ -114,7 +115,7 @@ export const VisitPage: React.FC = () => {
                   {status.label} · {CAFE_INFO.hoursDisplay}
                 </div>
                 <h2 className="font-display mt-4 text-2xl font-extrabold text-[var(--ink-primary)]">
-                  {CAFE_INFO.cityTitle} ({CAFE_INFO.hindiName})
+                  {CAFE_INFO.cityTitle}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
                   {CAFE_INFO.addressFull}
