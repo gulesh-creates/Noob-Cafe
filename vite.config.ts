@@ -9,7 +9,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'motion-vendor': ['motion', 'gsap', 'lenis'],
+          'motion-vendor': ['motion'],
         },
       },
     },

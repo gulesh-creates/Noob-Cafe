@@ -9,8 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "gsap": "^3.12.7",
-    "lenis": "^1.2.3",
     "lucide-react": "^0.487.0",
     "motion": "^12.6.2",
     "qrcode.react": "^4.2.0",

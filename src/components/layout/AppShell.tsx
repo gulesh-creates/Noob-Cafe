@@ -1,9 +1,6 @@
 import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ShoppingBag } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
@@ -11,42 +8,13 @@ import { OrderBagDrawer } from './OrderBagDrawer';
 import { ToastBar } from './ToastBar';
 import { useOrder } from '../../context/OrderContext';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export const AppShell: React.FC = () => {
   const { pathname } = useLocation();
   const { totalCount, itemsSubtotal, isBagOpen, openBag } = useOrder();
 
-  // Smooth scrolling via Lenis synced cleanly with GSAP ScrollTrigger
+  // Instant scroll-to-top on route transitions using native compositor scroll
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (prefersReduced) return;
-
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    lenis.on('scroll', ScrollTrigger.update);
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-    };
-  }, []);
-
-  // Scroll to top cleanly on route change
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    ScrollTrigger.refresh();
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname]);
 
   return (

@@ -14,6 +14,20 @@ const NAV_LINKS = [
   { to: '/visit', label: 'Visit & QR' },
 ];
 
+const routePrefetchers: Record<string, () => Promise<unknown>> = {
+  '/menu': () => import('../../pages/MenuPage'),
+  '/vibe': () => import('../../pages/VibePage'),
+  '/story': () => import('../../pages/StoryPage'),
+  '/visit': () => import('../../pages/VisitPage'),
+};
+
+function prefetchRoute(path: string) {
+  const loader = routePrefetchers[path];
+  if (loader) {
+    void loader();
+  }
+}
+
 export const Navbar: React.FC = () => {
   const location = useLocation();
   const { totalCount, itemsSubtotal, openBag } = useOrder();
@@ -65,6 +79,8 @@ export const Navbar: React.FC = () => {
               <Link
                 key={item.to}
                 to={item.to}
+                onMouseEnter={() => prefetchRoute(item.to)}
+                onFocus={() => prefetchRoute(item.to)}
                 className={`pressable relative rounded-full px-4 py-2 text-sm font-semibold ${
                   isActive
                     ? 'text-[var(--brand-crimson)]'

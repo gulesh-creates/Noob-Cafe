@@ -276,6 +276,7 @@ export const VibePage: React.FC = () => {
                     width={800}
                     height={600}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>

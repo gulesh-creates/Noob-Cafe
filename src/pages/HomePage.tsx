@@ -1,8 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Plus,
   Minus,
@@ -19,8 +17,6 @@ import { CAFE_INFO, VERIFIED_REVIEWS, getCafeOpenStatus } from '../data/cafeData
 import { MENU_ITEMS } from '../data/menuData';
 import { useOrder } from '../context/OrderContext';
 import { EkCupKhushiSeal } from '../components/brand/EkCupKhushiSeal';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const HERO_BESTSELLER_IDS = [
   'dudh-wali-chai',
@@ -46,38 +42,12 @@ export const HomePage: React.FC = () => {
   const { addItem, updateQuantity, getItemQuantity, openBag, setStudentDiscount } =
     useOrder();
   const reduceMotion = useReducedMotion();
-  const vibeSectionRef = useRef<HTMLElement | null>(null);
   const [sampleBill, setSampleBill] = useState<number>(300);
   const status = getCafeOpenStatus();
 
   const bestsellers = HERO_BESTSELLER_IDS.map((id) =>
     MENU_ITEMS.find((m) => m.id === id)
   ).filter((item): item is NonNullable<typeof item> => Boolean(item));
-
-  // Single authored GSAP ScrollTrigger reveal for the After-Dark Hangout showcase
-  useEffect(() => {
-    const el = vibeSectionRef.current;
-    if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.vibe-reveal', {
-        opacity: 0,
-        y: 18,
-        duration: 0.55,
-        stagger: 0.09,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 80%',
-          once: true,
-        },
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
 
   const savings10 = Math.round(sampleBill * 0.1);
   const savings15 = Math.round(sampleBill * 0.15);
@@ -292,6 +262,7 @@ export const HomePage: React.FC = () => {
                         width={80}
                         height={80}
                         loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover"
                       />
                     </div>
@@ -362,13 +333,16 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. AFTER-DARK POP-CULTURE HANGOUT SHOWCASE (GSAP ScrollTrigger) */}
-      <section
-        ref={vibeSectionRef}
-        className="dark-surface bg-[var(--bg-espresso)] py-16 text-[var(--ink-on-dark)] sm:py-24"
-      >
+      {/* 4. AFTER-DARK POP-CULTURE HANGOUT SHOWCASE (GPU IntersectionObserver reveal) */}
+      <section className="dark-surface bg-[var(--bg-espresso)] py-16 text-[var(--ink-on-dark)] sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="vibe-reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+            className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
+          >
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl leading-tight font-extrabold text-[var(--ink-on-dark)] sm:text-5xl">
                 Come for food, stay for the walls &amp; warm evening lights.
@@ -386,18 +360,25 @@ export const HomePage: React.FC = () => {
             >
               Tour All 4 Vibe Zones
             </Link>
-          </div>
+          </motion.div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-12">
             {/* Anime Wall Wide Feature */}
-            <figure className="vibe-reveal hover-photo-zoom overflow-hidden rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-espresso-elevated)] lg:col-span-7">
+            <motion.figure
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.48, delay: 0.05, ease: [0.23, 1, 0.32, 1] }}
+              className="hover-photo-zoom overflow-hidden rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-espresso-elevated)] lg:col-span-7"
+            >
               <div className="overflow-hidden">
                 <img
                   src="/images/zone-anime-wall.jpg"
                   alt="Noob Cafe anime and manga poster collage wall with yellow and blue chairs and wooden ivy trellis"
-                  width={1200}
-                  height={900}
+                  width={1120}
+                  height={840}
                   loading="lazy"
+                  decoding="async"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
@@ -411,17 +392,24 @@ export const HomePage: React.FC = () => {
                   under warm ceiling strips.
                 </p>
               </figcaption>
-            </figure>
+            </motion.figure>
 
             {/* Supercar Wall Vertical Companion */}
-            <figure className="vibe-reveal hover-photo-zoom flex flex-col overflow-hidden rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-espresso-elevated)] lg:col-span-5">
+            <motion.figure
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.48, delay: 0.11, ease: [0.23, 1, 0.32, 1] }}
+              className="hover-photo-zoom flex flex-col overflow-hidden rounded-2xl border border-[var(--border-dark)] bg-[var(--bg-espresso-elevated)] lg:col-span-5"
+            >
               <div className="overflow-hidden">
                 <img
                   src="/images/zone-supercar-wall.jpg"
                   alt="Noob Cafe supercar poster wall with dark wood paneling and miniature red RC truck prop on table"
-                  width={1200}
-                  height={900}
+                  width={1120}
+                  height={840}
                   loading="lazy"
+                  decoding="async"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
@@ -442,7 +430,7 @@ export const HomePage: React.FC = () => {
                   Try Day vs. Night Lighting Preview
                 </Link>
               </figcaption>
-            </figure>
+            </motion.figure>
           </div>
         </div>
       </section>

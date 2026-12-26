@@ -38,14 +38,10 @@ export const CAFE_INFO = {
   addressFull:
     'Dongargaon Rd, nearby Lalli Traders, near Shani Mandir, Dongargaon, Chhattisgarh 491661',
   plusCode: 'XR9X+H2 Dongargaon, Chhattisgarh',
-  coordinates: {
-    lat: 20.9689316,
-    lng: 80.8475014,
-  },
-  googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=20.9689316,80.8475014',
-  googleReviewUrl:
-    'https://www.google.com/maps/place/Noob+Cafe/@20.9689316,80.8475014,17z/',
+  productionUrl: 'https://noob-cafe-dongargaon.vercel.app',
+  productionMenuUrl: 'https://noob-cafe-dongargaon.vercel.app/menu',
+  googleMapsUrl: 'https://maps.app.goo.gl/Pqm33Wso6QM5oKCU6?g_st=aw',
+  googleReviewUrl: 'https://share.google/9uqPKJCtk99ee1p0h',
   googleMapsEmbedUrl:
     'https://maps.google.com/maps?q=20.9689316,80.8475014&z=16&output=embed',
   hoursDisplay: '11:00 AM – 10:00 PM',

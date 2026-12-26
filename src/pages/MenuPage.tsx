@@ -102,6 +102,7 @@ export const MenuPage: React.FC = () => {
               width={96}
               height={96}
               loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>
@@ -415,7 +416,7 @@ export const MenuPage: React.FC = () => {
               <section
                 key={category.id}
                 aria-labelledby={`cat-${category.id}`}
-                className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-paper-card)] p-5 sm:p-7"
+                className="menu-cat-card rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-paper-card)] p-5 sm:p-7"
               >
                 <div className="flex flex-col justify-between gap-1 border-b border-[var(--border-warm-strong)] pb-4 sm:flex-row sm:items-baseline">
                   <h2

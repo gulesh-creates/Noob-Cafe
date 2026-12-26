@@ -45,13 +45,8 @@ export const VisitPage: React.FC = () => {
   const [qrMode, setQrMode] = useState<'menu' | 'review'>('menu');
   const status = getCafeOpenStatus();
 
-  const origin =
-    typeof window !== 'undefined' && window.location.origin
-      ? window.location.origin
-      : 'https://noobcafe-dongargaon.vercel.app';
-
   const qrTargetUrl =
-    qrMode === 'menu' ? `${origin}/menu` : CAFE_INFO.googleReviewUrl;
+    qrMode === 'menu' ? CAFE_INFO.productionMenuUrl : CAFE_INFO.googleReviewUrl;
 
   const copyText = async (text: string, key: 'address' | 'plus', label: string) => {
     try {
@@ -90,15 +85,15 @@ export const VisitPage: React.FC = () => {
             />
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-warm)] px-5 py-3.5 text-xs">
               <span className="font-semibold text-[var(--ink-primary)]">
-                Plus Code: <span className="font-bold">{CAFE_INFO.plusCode}</span>
+                Exact Cafe Pin: <span className="font-bold">Shani Mandir Rd, Dongargaon</span>
               </span>
               <a
                 href={CAFE_INFO.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pressable inline-flex items-center gap-1.5 font-bold text-[var(--brand-crimson)] hover:underline"
+                className="pressable inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-crimson)] px-3.5 py-1.5 font-bold text-[var(--ink-on-crimson)] hover:bg-[var(--brand-crimson-deep)]"
               >
-                Open in Google Maps
+                Open Exact Pin in Google Maps
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -259,7 +254,7 @@ export const VisitPage: React.FC = () => {
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-gold)] px-3.5 py-1.5 text-xs font-extrabold text-[var(--ink-primary)]">
                 <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
-                In-Cafe Table Standee Preview
+                Live In-Cafe Table QR Standee
               </span>
               <h2 className="font-display mt-4 text-3xl leading-tight font-extrabold sm:text-4xl">
                 Scan right from any table for menu, WhatsApp order, or 5-star
@@ -348,18 +343,30 @@ export const VisitPage: React.FC = () => {
                   <div className="mx-auto mt-4 inline-flex rounded-2xl border-2 border-[var(--ink-primary)] bg-white p-4">
                     <QRCodeSVG
                       value={qrTargetUrl}
-                      size={172}
+                      size={188}
                       level="M"
                       fgColor="#1B1210"
                       bgColor="#FFFFFF"
                     />
                   </div>
 
-                  <p className="mt-4 text-xs font-semibold text-[var(--ink-muted)]">
+                  <p className="mt-3 text-xs font-semibold text-[var(--ink-muted)]">
                     {qrMode === 'menu'
                       ? '32 items from ₹15 · 10–15% Student Discount · Home Delivery'
                       : 'Takes 10 seconds · Helps Dongargaon find Noob Cafe'}
                   </p>
+
+                  <a
+                    href={qrTargetUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex max-w-full items-center gap-1 truncate rounded-full bg-[var(--bg-paper-elevated)] px-3 py-1 text-xs font-bold text-[var(--ink-primary)] hover:text-[var(--brand-crimson)]"
+                  >
+                    <span className="truncate">
+                      {qrTargetUrl.replace(/^https:\/\//, '')}
+                    </span>
+                    <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  </a>
 
                   <div className="mt-4 flex items-center justify-center gap-2 border-t border-[var(--border-warm)] pt-3 text-xs font-bold text-[var(--brand-crimson)]">
                     <span>{CAFE_INFO.handle}</span>

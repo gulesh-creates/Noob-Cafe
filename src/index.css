@@ -157,6 +157,12 @@ select {
   display: none;
 }
 
+/* Skip off-screen paint work on long category ledgers for silky mobile scroll */
+.menu-cat-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 460px;
+}
+
 /* Perforated coupon ticket cutouts */
 .ticket-notch {
   position: relative;
