@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+/* Prevent white flash on first paint */
+html,
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  scroll-behavior: auto;
+}
+
+/* Themed browser surfaces (impeccable craft-floor) */
+::selection {
+  background-color: var(--brand-crimson);
+  color: var(--ink-on-crimson);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--brand-crimson);
+}
+
+a {
+  text-underline-offset: 0.22em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-crimson);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.dark-surface :focus-visible {
+  outline-color: var(--brand-gold);
+}
+
+/* Subtle themed scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-paper-elevated);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(27, 18, 16, 0.28);
+  border-radius: 999px;
+  border: 2px solid var(--bg-paper-elevated);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-crimson);
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile press feedback for all clickable controls (140ms ease-out) */
+.pressable {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Touch-safe hover lifts gated strictly behind hover-capable fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  }
+  .hover-lift:hover {
+    transform: translateY(-3px);
+  }
+  .hover-photo-zoom img {
+    transition: transform 520ms var(--ease-out);
+  }
+  .hover-photo-zoom:hover img {
+    transform: scale(1.035);
+  }
+}
+
+/* Continuous marquee ribbon (constant linear velocity, pauses on hover) */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Slow rotating circular stamp */
+@keyframes seal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.seal-spin {
+  animation: seal-spin 28s linear infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal filter chips on mobile */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Perforated coupon ticket cutouts */
+.ticket-notch {
+  position: relative;
+}
+
+/* Reduced motion: gentler opacity-only transitions, zero continuous motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .seal-spin {
+    animation: none !important;
+  }
+
+  .pressable:active,
+  .hover-lift:hover,
+  .hover-photo-zoom:hover img {
+    transform: none !important;
+  }
+}
